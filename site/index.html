@@ -7,7 +7,7 @@
 	<style>
 		:root { color-scheme: light dark; font-family: system-ui, sans-serif; --line: #8885; --muted: #808080; }
 		body { margin: 0; }
-		main { max-width: 1080px; margin: auto; padding: 24px 18px 48px; }
+		main { max-width: 1440px; margin: auto; padding: 24px 18px 48px; }
 		h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2rem); }
 		h2 { font-size: 1.2rem; margin: 20px 0 8px; }
 		p { line-height: 1.5; }
@@ -27,6 +27,16 @@
 		a { color: #3478c2; }
 		@media (prefers-color-scheme: dark) { a { color: #8abaff; } }
 		#notice { padding: 12px; border: 1px solid var(--line); border-radius: 5px; }
+		#overview-table { table-layout: auto; min-width: 850px; }
+		#overview-table th, #overview-table td { vertical-align: top; }
+		#overview-table thead th:not(:first-child) { text-align: center; }
+		#overview-table tbody th { background: Canvas; position: sticky; left: 0; z-index: 1; }
+		#overview-table td { min-width: 120px; }
+		#overview-table td .entry + .entry { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+		.entry { display: grid; gap: 3px; }
+		.entry .score { font-size: .9rem; }
+		.entry time { font-size: .8rem; color: var(--muted); }
+		.source-note { display: block; margin-top: 4px; font-size: .75rem; color: var(--muted); font-weight: normal; }
 		[hidden] { display: none !important; }
 	</style>
 	<script src="./script.js" defer></script>
@@ -35,7 +45,17 @@
 	<main>
 		<h1>AHC Extended Standings</h1>
 		<p class="meta">コンテスト別の上位スコア一覧（非公式） · <span id="updated">未更新</span></p>
-		<div class="controls">
+		<section id="overview" hidden>
+			<div class="table-wrap">
+				<table id="overview-table">
+					<thead><tr><th scope="col">コンテスト</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+					<tbody id="overview-rows"></tbody>
+				</table>
+			</div>
+			<p class="meta">各セルはユーザーID、スコア、成績日時（推定・JST）の順です。同順位のユーザーが複数いる場合は同じセルに表示します。コンテスト名をクリックすると詳細順位表を開きます。</p>
+		</section>
+		<p id="back" hidden><a href="./">← 全コンテスト一覧</a></p>
+		<div class="controls" id="detail-controls" hidden>
 			<label>コンテスト<select id="contest" disabled></select></label>
 			<button id="prev" disabled>新しい</button>
 			<button id="next" disabled>古い</button>
