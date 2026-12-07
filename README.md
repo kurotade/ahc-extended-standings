@@ -6,7 +6,13 @@ AHCごとの上位スコア・ユーザー・成績日時を表示する非公�
 
 1. GitHub Settings → Secrets and variables → Actions → New repository secret に `ATCODER_SESSION` を追加します。値は自分のAtCoderログイン済みブラウザの `REVEL_SESSION` Cookieです。値をコミット・共有しないでください。
 2. Actions → Update standings → Run workflow で取得を開始します。定期更新は毎日09:15 JSTです（遅延する場合があります）。
-3. 公開する場合のみ、GitHub Pagesを利用可能なリポジトリにし、Settings → Pages → Source を GitHub Actions に設定します。Actions の Variables に `ENABLE_PAGES=true` を設定して再実行します。公開設定は自分で確認してください。
+3. 公開する場合のみ、GitHub Pagesを利用可能なリポジトリにし、Settings → Pages → Source を GitHub Actions に設定します。Actions の Variables に `ENABLE_PAGES=true` を設定し、Actions → Deploy pages → Run workflow を実行します。公開設定は自分で確認してください。
+
+## GitHub Actions の使い分け
+
+- **Update standings**: 毎日09:15 JSTまたは手動でAtCoderからデータを取得し、JSONをコミットします。成功後に Deploy pages を呼び出します。取得コードの変更をpushした場合はテストのみ実行します。
+- **Deploy pages**: 保存済みの `site/` を公開します。HTML・JavaScriptなど `site/**` の変更をmainへpushすると自動実行されます。手動でも実行でき、AtCoderへの通信やPythonのセットアップは行いません。
+- 公開は `ENABLE_PAGES=true` の場合のみ実行します。Actionsが `GITHUB_TOKEN` で行うデータコミットではpushトリガーが起動しないため、Update standingsから再利用可能ワークフローを直接呼び出します。
 
 ## ローカル実行
 
