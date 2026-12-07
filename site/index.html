@@ -25,7 +25,6 @@
 		#overview-table thead th:not(:first-child) { text-align: center; }
 		#overview-table tbody th { background: Canvas; position: sticky; left: 0; z-index: 1; }
 		#overview-table td { min-width: 120px; }
-		#overview-table td .entry + .entry { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
 		.entry { display: grid; gap: 3px; }
 		.entry .score { font-size: .9rem; }
 		.entry time { font-size: .8rem; color: var(--muted); }
@@ -45,7 +44,7 @@
 					<tbody id="overview-rows"></tbody>
 				</table>
 			</div>
-			<p class="meta">各セルはユーザーID、スコア、成績日時（推定・JST）の順です。同順位のユーザーが複数いる場合は同じセルに表示します。コンテスト名をクリックするとAtCoder公式の順位表を開きます。日時はコンテスト開始時刻と経過時間（Elapsed）から算出した推定値です。</p>
+			<p class="meta">各セルはユーザーID、スコア、成績日時（推定・JST）の順です。同点でも取得した順位表の並び順で1ユーザーずつ表示します。コンテスト名をクリックするとAtCoder公式の順位表を開きます。日時はコンテスト開始時刻と経過時間（Elapsed）から算出した推定値です。</p>
 		</section>
 		<p id="notice" role="status">データを読み込み中…</p>
 		<footer class="meta">データ: <a href="https://atcoder.jp/">AtCoder</a> / <a href="https://kenkoooo.com/atcoder/">AtCoder Problems</a></footer>
