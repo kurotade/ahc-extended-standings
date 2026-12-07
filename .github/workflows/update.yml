@@ -57,25 +57,14 @@ jobs:
           git add site/data/standings.json
           if ! git diff --cached --quiet; then
             git commit -m "Update standings data"
-            git push origin HEAD:main
+            git pull --rebase origin main
+          git push origin HEAD:main
           fi
-      - name: Upload Pages artifact
-        if: vars.ENABLE_PAGES == 'true'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
   deploy:
-    if: vars.ENABLE_PAGES == 'true'
+    if: github.event_name != 'push' && vars.ENABLE_PAGES == 'true'
     needs: update
-    runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+    uses: ./.github/workflows/deploy.yml
