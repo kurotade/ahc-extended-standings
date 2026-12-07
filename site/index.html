@@ -9,19 +9,12 @@
 		body { margin: 0; }
 		main { max-width: 1440px; margin: auto; padding: 24px 18px 48px; }
 		h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2rem); }
-		h2 { font-size: 1.2rem; margin: 20px 0 8px; }
 		p { line-height: 1.5; }
 		.meta { color: var(--muted); font-size: .9rem; }
-		.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 22px 0; }
-		label { display: grid; gap: 6px; font-size: .85rem; }
-		select, input, button { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 5px; background: Canvas; color: CanvasText; }
-		select { max-width: min(80vw, 520px); }
-		button { cursor: pointer; }
 		.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
 		table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
 		th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
 		th { font-size: .85rem; background: #8881; }
-		th.num, td.num { text-align: right; }
 		tr:last-child td { border-bottom: 0; }
 		tbody tr:hover { background: #8881; }
 		a { color: #3478c2; }
@@ -52,30 +45,9 @@
 					<tbody id="overview-rows"></tbody>
 				</table>
 			</div>
-			<p class="meta">各セルはユーザーID、スコア、成績日時（推定・JST）の順です。同順位のユーザーが複数いる場合は同じセルに表示します。コンテスト名をクリックすると詳細順位表を開きます。</p>
+			<p class="meta">各セルはユーザーID、スコア、成績日時（推定・JST）の順です。同順位のユーザーが複数いる場合は同じセルに表示します。コンテスト名をクリックするとAtCoder公式の順位表を開きます。日時はコンテスト開始時刻と経過時間（Elapsed）から算出した推定値です。</p>
 		</section>
-		<p id="back" hidden><a href="./">← 全コンテスト一覧</a></p>
-		<div class="controls" id="detail-controls" hidden>
-			<label>コンテスト<select id="contest" disabled></select></label>
-			<button id="prev" disabled>新しい</button>
-			<button id="next" disabled>古い</button>
-			<label>ユーザー検索<input id="search" type="search" placeholder="ユーザーID"></label>
-			<label>表示件数<select id="limit"><option>10</option><option>30</option><option selected>100</option></select></label>
-		</div>
 		<p id="notice" role="status">データを読み込み中…</p>
-		<section id="results" hidden>
-			<h2 id="title"></h2>
-			<p class="meta" id="details"></p>
-			<p><a id="official" target="_blank" rel="noopener noreferrer">AtCoderの順位表を開く</a></p>
-			<div class="table-wrap">
-				<table>
-					<thead><tr><th class="num">順位</th><th>ユーザー</th><th class="num">スコア</th><th>成績日時（推定・JST）</th></tr></thead>
-					<tbody id="rows"></tbody>
-				</table>
-			</div>
-			<p class="meta" id="count"></p>
-			<p class="meta">日時は順位表の経過時間（Elapsed）とコンテスト開始時刻から算出した推定値です。実際の提出時刻と一致しない場合があります。同一ユーザーは最上位行のみ表示するため、順位が飛ぶことがあります。</p>
-		</section>
 		<footer class="meta">データ: <a href="https://atcoder.jp/">AtCoder</a> / <a href="https://kenkoooo.com/atcoder/">AtCoder Problems</a></footer>
 	</main>
 </body>
