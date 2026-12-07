@@ -36,9 +36,10 @@ function renderOverview() {
 		tr.append(th);
 		for (let rank = 1; rank <= 5; rank++) {
 			const td = document.createElement("td");
-			const entries = contest.rows.filter(row => row.rank === rank);
-			if (!entries.length) td.textContent = "—";
-			for (const row of entries) {
+			const row = contest.rows[rank - 1];
+			if (!row) {
+				td.textContent = "—";
+			} else {
 				const entry = document.createElement("div");
 				entry.className = "entry";
 				const user = document.createElement("a");
