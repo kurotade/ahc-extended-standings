@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>AHC Extended Standings</title>
+	<style>
+		:root { color-scheme: light dark; font-family: system-ui, sans-serif; --line: #8885; --muted: #808080; }
+		body { margin: 0; }
+		main { max-width: 1080px; margin: auto; padding: 24px 18px 48px; }
+		h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2rem); }
+		h2 { font-size: 1.2rem; margin: 20px 0 8px; }
+		p { line-height: 1.5; }
+		.meta { color: var(--muted); font-size: .9rem; }
+		.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 22px 0; }
+		label { display: grid; gap: 6px; font-size: .85rem; }
+		select, input, button { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 5px; background: Canvas; color: CanvasText; }
+		select { max-width: min(80vw, 520px); }
+		button { cursor: pointer; }
+		.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+		table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+		th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+		th { font-size: .85rem; background: #8881; }
+		th.num, td.num { text-align: right; }
+		tr:last-child td { border-bottom: 0; }
+		tbody tr:hover { background: #8881; }
+		a { color: #3478c2; }
+		@media (prefers-color-scheme: dark) { a { color: #8abaff; } }
+		#notice { padding: 12px; border: 1px solid var(--line); border-radius: 5px; }
+		[hidden] { display: none !important; }
+	</style>
+	<script src="./script.js" defer></script>
+</head>
+<body>
+	<main>
+		<h1>AHC Extended Standings</h1>
+		<p class="meta">コンテスト別の上位スコア一覧（非公式） · <span id="updated">未更新</span></p>
+		<div class="controls">
+			<label>コンテスト<select id="contest" disabled></select></label>
+			<button id="prev" disabled>新しい</button>
+			<button id="next" disabled>古い</button>
+			<label>ユーザー検索<input id="search" type="search" placeholder="ユーザーID"></label>
+			<label>表示件数<select id="limit"><option>10</option><option>30</option><option selected>100</option></select></label>
+		</div>
+		<p id="notice" role="status">データを読み込み中…</p>
+		<section id="results" hidden>
+			<h2 id="title"></h2>
+			<p class="meta" id="details"></p>
+			<p><a id="official" target="_blank" rel="noopener noreferrer">AtCoderの順位表を開く</a></p>
+			<div class="table-wrap">
+				<table>
+					<thead><tr><th class="num">順位</th><th>ユーザー</th><th class="num">スコア</th><th>成績日時（推定・JST）</th></tr></thead>
+					<tbody id="rows"></tbody>
+				</table>
+			</div>
+			<p class="meta" id="count"></p>
+			<p class="meta">日時は順位表の経過時間（Elapsed）とコンテスト開始時刻から算出した推定値です。実際の提出時刻と一致しない場合があります。同一ユーザーは最上位行のみ表示するため、順位が飛ぶことがあります。</p>
+		</section>
+		<footer class="meta">データ: <a href="https://atcoder.jp/">AtCoder</a> / <a href="https://kenkoooo.com/atcoder/">AtCoder Problems</a></footer>
+	</main>
+</body>
+</html>
