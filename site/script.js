@@ -1,5 +1,8 @@
 "use strict";
 
+// 表示する上位ユーザー数（保存済みデータは各100人）
+const TOP_N = 5;
+
 const $ = id => document.getElementById(id);
 let contests = [];
 
@@ -15,6 +18,16 @@ function scoreText(value) {
 }
 
 function renderOverview() {
+	const header = $("overview-header");
+	const columns = document.createDocumentFragment();
+	for (let rank = 1; rank <= TOP_N; rank++) {
+		const th = document.createElement("th");
+		th.scope = "col";
+		th.textContent = String(rank);
+		columns.append(th);
+	}
+	header.replaceChildren(header.firstElementChild, columns);
+
 	const fragment = document.createDocumentFragment();
 	for (const contest of [...contests].sort((a, b) => Number(b.id.slice(3)) - Number(a.id.slice(3)))) {
 		const tr = document.createElement("tr");
@@ -34,7 +47,7 @@ function renderOverview() {
 			th.append(note);
 		}
 		tr.append(th);
-		for (let rank = 1; rank <= 5; rank++) {
+		for (let rank = 1; rank <= TOP_N; rank++) {
 			const td = document.createElement("td");
 			const row = contest.rows[rank - 1];
 			if (!row) {
