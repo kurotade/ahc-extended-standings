@@ -65,7 +65,7 @@ def extract_rows(payload, start, limit):
 class Fetcher:
 	def __init__(self, cookie):
 		self.session = requests.Session()
-		self.session.headers.update({"User-Agent": "AHC-Extended-Standings/1.0"})
+		self.session.headers.update({"User-Agent": "AtCoder-Extended-Standings/1.0"})
 		self.session.cookies.set("REVEL_SESSION", cookie, domain="atcoder.jp", path="/")
 		self.last_request = None
 
