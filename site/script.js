@@ -42,11 +42,8 @@ function renderOverview() {
 			} else {
 				const entry = document.createElement("div");
 				entry.className = "entry";
-				const user = document.createElement("a");
+				const user = document.createElement("span");
 				user.textContent = row.user;
-				user.href = "https://atcoder.jp/users/" + encodeURIComponent(row.user);
-				user.target = "_blank";
-				user.rel = "noopener noreferrer";
 				const score = document.createElement("span");
 				score.className = "score";
 				score.textContent = scoreText(row.score100);
