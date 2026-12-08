@@ -1,9 +1,7 @@
 "use strict";
 
-// 表示人数の初期値と選択上限（保存済みデータは各100人）
-const DEFAULT_TOP_N = 5;
-const MAX_TOP_N = 20;
-let topN = DEFAULT_TOP_N;
+// 表示する上位ユーザー数（保存済みデータは各100人）
+const TOP_N = 5;
 
 const $ = id => document.getElementById(id);
 let contests = [];
@@ -24,7 +22,7 @@ function scoreText(value) {
 // 日時不明の成績は集計対象外。全員不明の場合は null。
 function latestDate(contest) {
 	let latest = null;
-	for (const row of contest.rows.slice(0, topN)) {
+	for (const row of contest.rows.slice(0, TOP_N)) {
 		if (!row.estimated_at) continue;
 		const timestamp = Date.parse(row.estimated_at);
 		if (!Number.isFinite(timestamp)) continue;
@@ -74,77 +72,11 @@ function sortableHeader(key, label) {
 	return th;
 }
 
-// OS のオーバーレイスクロールバーに依存しない固定スクロール操作欄。
-function setupFixedScrollbar() {
-	const table = $("overview-table");
-	const wrap = table.parentElement;
-	const scrollbar = document.createElement("div");
-	scrollbar.className = "table-scroll-top";
-	scrollbar.hidden = true;
-	const slider = document.createElement("input");
-	slider.type = "range";
-	slider.min = "0";
-	slider.max = "0";
-	slider.step = "1";
-	slider.value = "0";
-	slider.setAttribute("aria-label", "表の横スクロール");
-	scrollbar.append(slider);
-	wrap.before(scrollbar);
-
-	function resize() {
-		const width = wrap.scrollWidth;
-		const visible = wrap.clientWidth;
-		const max = Math.max(0, width - visible);
-		scrollbar.hidden = max === 0;
-		slider.max = String(max);
-		if (max > 0) {
-			const thumbWidth = Math.max(36, Math.round(slider.clientWidth * visible / width));
-			slider.style.setProperty("--thumb-width", thumbWidth + "px");
-		}
-		slider.value = String(Math.round(wrap.scrollLeft));
-	}
-	slider.addEventListener("input", () => {
-		wrap.scrollLeft = Number(slider.value);
-	});
-	wrap.addEventListener("scroll", () => {
-		slider.value = String(Math.round(wrap.scrollLeft));
-	});
-	const observer = new ResizeObserver(resize);
-	observer.observe(wrap);
-	observer.observe(table);
-	resize();
-}
-
-function setupTopNSelector() {
-	const controls = document.createElement("p");
-	const label = document.createElement("label");
-	label.textContent = "表示人数: ";
-	const select = document.createElement("select");
-	select.id = "top-n";
-	for (let n = 1; n <= MAX_TOP_N; n++) {
-		const option = document.createElement("option");
-		option.value = String(n);
-		option.textContent = n + "人";
-		select.append(option);
-	}
-	select.value = String(topN);
-	select.addEventListener("change", () => {
-		const n = Number(select.value);
-		if (!Number.isInteger(n) || n < 1 || n > MAX_TOP_N) return;
-		topN = n;
-		setupHeader();
-		renderOverview();
-	});
-	label.append(select);
-	controls.append(label);
-	$("overview").prepend(controls);
-}
-
 function setupHeader() {
 	const header = $("overview-header");
 	const columns = document.createDocumentFragment();
 	columns.append(sortableHeader("contest", "コンテスト"));
-	for (let rank = 1; rank <= topN; rank++) {
+	for (let rank = 1; rank <= TOP_N; rank++) {
 		const th = document.createElement("th");
 		th.scope = "col";
 		th.textContent = String(rank);
@@ -193,7 +125,7 @@ function renderOverview() {
 			th.append(note);
 		}
 		tr.append(th);
-		for (let rank = 1; rank <= topN; rank++) {
+		for (let rank = 1; rank <= TOP_N; rank++) {
 			const td = document.createElement("td");
 			const row = contest.rows[rank - 1];
 			if (!row) {
@@ -242,10 +174,8 @@ async function load() {
 			$("notice").textContent = "まだ取得済みデータがありません。GitHub Actions または update.py で初回更新してください。";
 			return;
 		}
-		setupTopNSelector();
 		setupHeader();
 		renderOverview();
-		setupFixedScrollbar();
 	} catch (error) {
 		$("notice").textContent = "データの読み込みに失敗しました: " + error.message;
 	}
