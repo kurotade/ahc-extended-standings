@@ -76,6 +76,7 @@ function sortableHeader(key, label) {
 
 function setupTopNSelector() {
 	const controls = document.createElement("p");
+	controls.id = "top-n-controls";
 	const label = document.createElement("label");
 	label.textContent = "表示人数: ";
 	const select = document.createElement("select");
@@ -96,7 +97,7 @@ function setupTopNSelector() {
 	});
 	label.append(select);
 	controls.append(label);
-	$("overview").prepend(controls);
+	$("overview-toolbar").append(controls);
 }
 
 function setupHeader() {
