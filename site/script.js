@@ -163,7 +163,7 @@ function renderOverview() {
 				entry.className = "entry";
 				const user = document.createElement("a");
 				user.textContent = row.user;
-				user.href = "https://atcoder.jp/users/" + encodeURIComponent(row.user);
+				user.href = "https://atcoder.jp/contests/" + encodeURIComponent(contest.id) + "/submissions?f.User=" + encodeURIComponent(row.user) + "&orderBy=score&desc=true";
 				user.target = "_blank";
 				user.rel = "noopener noreferrer";
 				const score = document.createElement("span");
