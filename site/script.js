@@ -2,7 +2,7 @@
 
 // 表示人数の初期値と選択上限（保存済みデータは各100人）
 const DEFAULT_TOP_N = 5;
-const MAX_TOP_N = 5;
+const MAX_TOP_N = 6;
 let topN = DEFAULT_TOP_N;
 
 const $ = id => document.getElementById(id);
