@@ -74,6 +74,37 @@ function sortableHeader(key, label) {
 	return th;
 }
 
+// 表の下まで移動しなくても横スクロールできるようにする。
+function setupTopScrollbar() {
+	const table = $("overview-table");
+	const wrap = table.parentElement;
+	const scrollbar = document.createElement("div");
+	scrollbar.className = "table-scroll-top";
+	scrollbar.tabIndex = 0;
+	scrollbar.setAttribute("role", "region");
+	scrollbar.setAttribute("aria-label", "表の横スクロール");
+	const track = document.createElement("div");
+	scrollbar.append(track);
+	wrap.before(scrollbar);
+
+	function resize() {
+		const width = wrap.scrollWidth;
+		track.style.width = width + "px";
+		scrollbar.hidden = width <= wrap.clientWidth;
+		scrollbar.scrollLeft = wrap.scrollLeft;
+	}
+	scrollbar.addEventListener("scroll", () => {
+		if (wrap.scrollLeft !== scrollbar.scrollLeft) wrap.scrollLeft = scrollbar.scrollLeft;
+	});
+	wrap.addEventListener("scroll", () => {
+		if (scrollbar.scrollLeft !== wrap.scrollLeft) scrollbar.scrollLeft = wrap.scrollLeft;
+	});
+	const observer = new ResizeObserver(resize);
+	observer.observe(wrap);
+	observer.observe(table);
+	resize();
+}
+
 function setupTopNSelector() {
 	const controls = document.createElement("p");
 	const label = document.createElement("label");
@@ -204,6 +235,7 @@ async function load() {
 		setupTopNSelector();
 		setupHeader();
 		renderOverview();
+		setupTopScrollbar();
 	} catch (error) {
 		$("notice").textContent = "データの読み込みに失敗しました: " + error.message;
 	}
