@@ -20,7 +20,7 @@
 		a { color: #3478c2; }
 		@media (prefers-color-scheme: dark) { a { color: #8abaff; } }
 		#notice { padding: 12px; border: 1px solid var(--line); border-radius: 5px; }
-		#overview-table { table-layout: auto; min-width: 850px; }
+		#overview-table { table-layout: auto; }
 		#overview-table th, #overview-table td { vertical-align: top; }
 		#overview-table thead th:not(:first-child) { text-align: center; }
 		#overview-table tbody th { background: Canvas; position: sticky; left: 0; z-index: 1; }
@@ -40,7 +40,7 @@
 		<section id="overview" hidden>
 			<div class="table-wrap">
 				<table id="overview-table">
-					<thead><tr><th scope="col">コンテスト</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+					<thead><tr id="overview-header"><th scope="col">コンテスト</th></tr></thead>
 					<tbody id="overview-rows"></tbody>
 				</table>
 			</div>
