@@ -5,6 +5,8 @@ const TOP_N = 5;
 
 const $ = id => document.getElementById(id);
 let contests = [];
+let sortKey = "contest";
+let sortDirection = -1;
 
 function dateText(value) {
 	return value ? value.slice(0, 19).replace("T", " ") : "—";
@@ -17,19 +19,91 @@ function scoreText(value) {
 	return (n < 0n ? "-" : "") + (abs / 100n).toLocaleString("en-US") + (fraction ? "." + fraction : "");
 }
 
-function renderOverview() {
+// 日時不明の成績は集計対象外。全員不明の場合は null。
+function latestDate(contest) {
+	let latest = null;
+	for (const row of contest.rows.slice(0, TOP_N)) {
+		if (!row.estimated_at) continue;
+		const timestamp = Date.parse(row.estimated_at);
+		if (!Number.isFinite(timestamp)) continue;
+		if (!latest || timestamp > latest.timestamp) {
+			latest = { timestamp, value: row.estimated_at };
+		}
+	}
+	return latest;
+}
+
+function contestNumber(contest) {
+	return Number(contest.id.slice(3));
+}
+
+function compareContests(a, b) {
+	const byNumber = contestNumber(a.contest) - contestNumber(b.contest);
+	if (sortKey === "contest") return sortDirection * byNumber;
+	// 日時不明のコンテストは昇順・降順とも末尾。
+	if (!a.latest && b.latest) return 1;
+	if (a.latest && !b.latest) return -1;
+	if (a.latest && b.latest) {
+		const difference = a.latest.timestamp - b.latest.timestamp;
+		if (difference !== 0) return sortDirection * difference;
+	}
+	// 同日時ならコンテスト番号の降順。
+	return -byNumber;
+}
+
+function sortableHeader(key, label) {
+	const th = document.createElement("th");
+	th.scope = "col";
+	th.id = "sort-" + key;
+	const button = document.createElement("button");
+	button.type = "button";
+	button.className = "sort-button";
+	button.dataset.label = label;
+	button.addEventListener("click", () => {
+		if (sortKey === key) {
+			sortDirection *= -1;
+		} else {
+			sortKey = key;
+			sortDirection = -1;
+		}
+		renderOverview();
+	});
+	th.append(button);
+	return th;
+}
+
+function setupHeader() {
 	const header = $("overview-header");
 	const columns = document.createDocumentFragment();
+	columns.append(sortableHeader("contest", "コンテスト"));
 	for (let rank = 1; rank <= TOP_N; rank++) {
 		const th = document.createElement("th");
 		th.scope = "col";
 		th.textContent = String(rank);
 		columns.append(th);
 	}
-	header.replaceChildren(header.firstElementChild, columns);
+	columns.append(sortableHeader("latest", "最新日時"));
+	header.replaceChildren(columns);
+}
 
+function updateSortHeaders() {
+	for (const key of ["contest", "latest"]) {
+		const th = $("sort-" + key);
+		const button = th.firstElementChild;
+		const active = sortKey === key;
+		if (active) {
+			th.setAttribute("aria-sort", sortDirection === 1 ? "ascending" : "descending");
+		} else {
+			th.removeAttribute("aria-sort");
+		}
+		button.textContent = button.dataset.label + (active ? (sortDirection === 1 ? " ▲" : " ▼") : " ↕");
+	}
+}
+
+function renderOverview() {
+	updateSortHeaders();
 	const fragment = document.createDocumentFragment();
-	for (const contest of [...contests].sort((a, b) => Number(b.id.slice(3)) - Number(a.id.slice(3)))) {
+	for (const { contest, latest } of contests.map(contest => ({ contest, latest: latestDate(contest) })).sort(compareContests)) {
 		const tr = document.createElement("tr");
 		const th = document.createElement("th");
 		th.scope = "row";
@@ -68,6 +142,13 @@ function renderOverview() {
 			}
 			tr.append(td);
 		}
+		const latestCell = document.createElement("td");
+		latestCell.className = "latest-date";
+		const time = document.createElement("time");
+		time.textContent = dateText(latest?.value);
+		if (latest) time.dateTime = latest.value;
+		latestCell.append(time);
+		tr.append(latestCell);
 		fragment.append(tr);
 	}
 	$("overview-rows").replaceChildren(fragment);
@@ -86,6 +167,7 @@ async function load() {
 			$("notice").textContent = "まだ取得済みデータがありません。GitHub Actions または update.py で初回更新してください。";
 			return;
 		}
+		setupHeader();
 		renderOverview();
 	} catch (error) {
 		$("notice").textContent = "データの読み込みに失敗しました: " + error.message;
