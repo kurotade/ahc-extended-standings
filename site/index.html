@@ -7,10 +7,12 @@
 	<style>
 		:root { color-scheme: light dark; font-family: system-ui, sans-serif; --line: #8885; --muted: #808080; }
 		body { margin: 0; }
-		main { max-width: 1440px; margin: auto; padding: 24px 18px 48px; }
+		main { margin: auto; padding: 24px 18px 48px; }
 		h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2rem); }
 		p { line-height: 1.5; }
 		.meta { color: var(--muted); font-size: .9rem; }
+		.table-scroll-top { overflow-x: auto; overflow-y: hidden; margin-bottom: 4px; }
+		.table-scroll-top > div { height: 1px; }
 		.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
 		table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
 		th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
