@@ -96,7 +96,11 @@ function updateSortHeaders() {
 		} else {
 			th.removeAttribute("aria-sort");
 		}
-		button.textContent = button.dataset.label + (active ? (sortDirection === 1 ? " ▲" : " ▼") : " ↕");
+		const indicator = document.createElement("span");
+		indicator.setAttribute("aria-hidden", "true");
+		indicator.textContent = active ? (sortDirection === 1 ? " ▲" : " ▼") : " ▲▼";
+		if (!active) indicator.style.color = "var(--muted)";
+		button.replaceChildren(button.dataset.label, indicator);
 	}
 }
 
