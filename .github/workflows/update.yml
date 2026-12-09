@@ -3,7 +3,7 @@ name: Update standings
 on:
   workflow_dispatch:
   schedule:
-    - cron: '55 1 * * *'
+    - cron: '15 19 * * *'
   push:
     branches: [main]
     paths:
