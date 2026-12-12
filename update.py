@@ -16,11 +16,27 @@ OUTPUT = ROOT / "site" / "data" / "standings.json"
 CATALOG = "https://kenkoooo.com/atcoder/resources/contests.json"
 JST = timezone(timedelta(hours=9))
 
+# 通常の AHC 以外で取得対象にするコンテスト。
+EXTRA_CONTEST_IDS = {
+	"toyota2023summer-final",
+	"toyota2023summer-final-open",
+	"newjudge-2308-heuristic",
+	"toyota-hc-2023spring",
+	"future-contest-2023-final",
+	"future-contest-2022-final",
+	"future-contest-2021-final",
+	"future-contest-2021-qual",
+	"intro-heuristics",
+	"ahc_genai_test_2026",
+	"awtf2026heuristic",
+	"awtf2025heuristic",
+}
+
 
 def select_contests(catalog, now, ids=None):
 	return sorted(
 		(c for c in catalog
-		 if re.fullmatch(r"ahc[0-9]+", c["id"])
+		 if (re.fullmatch(r"ahc[0-9]+", c["id"]) or c["id"] in EXTRA_CONTEST_IDS)
 		 and c["start_epoch_second"] + c["duration_second"] <= now
 		 and (not ids or c["id"] in ids)),
 		key=lambda c: c["start_epoch_second"], reverse=True,
