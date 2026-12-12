@@ -13,6 +13,34 @@ class TestStandings(unittest.TestCase):
 		]
 		self.assertEqual([c["id"] for c in select_contests(catalog, 80)], ["ahc001"])
 
+	def test_select_extra_contests(self):
+		ids = [
+			"toyota2023summer-final",
+			"toyota2023summer-final-open",
+			"newjudge-2308-heuristic",
+			"toyota-hc-2023spring",
+			"future-contest-2023-final",
+			"future-contest-2022-final",
+			"future-contest-2021-final",
+			"future-contest-2021-qual",
+			"intro-heuristics",
+			"ahc_genai_test_2026",
+			"awtf2026heuristic",
+			"awtf2025heuristic",
+		]
+		catalog = [
+			{"id": cid, "start_epoch_second": i, "duration_second": 10}
+			for i, cid in enumerate(ids)
+		]
+		catalog.extend([
+			{"id": "ahc075", "start_epoch_second": 50, "duration_second": 10},
+			{"id": "ahc_future_test", "start_epoch_second": 0, "duration_second": 10},
+			{"id": "ahc076", "start_epoch_second": 95, "duration_second": 10},
+			{"id": "awtf2025heuristic", "start_epoch_second": 95, "duration_second": 10},
+		])
+		self.assertEqual([c["id"] for c in select_contests(catalog, 100)], ["ahc075", *reversed(ids)])
+		self.assertEqual([c["id"] for c in select_contests(catalog, 100, ["intro-heuristics"])], ["intro-heuristics"])
+
 	def test_rows(self):
 		def entry(rank, user, score, elapsed):
 			return {"Rank": rank, "UserScreenName": user,
