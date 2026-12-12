@@ -35,13 +35,16 @@ function latestDate(contest) {
 	return latest;
 }
 
-function contestNumber(contest) {
-	return Number(contest.id.slice(3));
+function compareContestOrder(a, b, direction) {
+	// 通常の AHC を先に表示し、各グループ内で開催日時順に並べる。
+	const group = Number(!/^ahc[0-9]+$/.test(a.id)) - Number(!/^ahc[0-9]+$/.test(b.id));
+	if (group !== 0) return group;
+	const byStart = Date.parse(a.start) - Date.parse(b.start);
+	return direction * byStart || a.id.localeCompare(b.id);
 }
 
 function compareContests(a, b) {
-	const byNumber = contestNumber(a.contest) - contestNumber(b.contest);
-	if (sortKey === "contest") return sortDirection * byNumber;
+	if (sortKey === "contest") return compareContestOrder(a.contest, b.contest, sortDirection);
 	// 日時不明のコンテストは昇順・降順とも末尾。
 	if (!a.latest && b.latest) return 1;
 	if (a.latest && !b.latest) return -1;
@@ -49,8 +52,8 @@ function compareContests(a, b) {
 		const difference = a.latest.timestamp - b.latest.timestamp;
 		if (difference !== 0) return sortDirection * difference;
 	}
-	// 同日時ならコンテスト番号の降順。
-	return -byNumber;
+	// 同日時なら通常のコンテスト順。
+	return compareContestOrder(a.contest, b.contest, -1);
 }
 
 function sortableHeader(key, label) {
